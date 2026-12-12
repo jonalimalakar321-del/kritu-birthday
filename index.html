@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You, With Love ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --wine:#704254;--rose:#bd788e;--pink:#f5dce5;
+ --cream:#fff8ef;--pale:#fffaf5;--lav:#e9e2f0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;width:100%;height:100dvh;overflow:hidden;
+ color:var(--wine);font-family:'DM Sans',sans-serif;
+ background:linear-gradient(135deg,#f7e2e8,#fff5e9,#e9e4f0);
+}
+button{font:inherit;cursor:pointer}
+.scene{
+ position:fixed;inset:0;display:none;
+ align-items:center;justify-content:center;
+ padding:20px;overflow:hidden;text-align:center;
+}
+.scene.active{display:flex;animation:appear .65s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.panel{
+ width:min(100%,540px);max-height:90dvh;
+ overflow:auto;padding:35px 23px;
+ background:#fff9f0eF;border:1px solid white;
+ border-radius:29px;box-shadow:0 20px 70px #8e64702a;
+ position:relative;
+}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase}
+.script{font:clamp(38px,9vw,53px) 'Great Vibes',cursive;color:var(--rose)}
+h1{font:600 clamp(39px,10vw,62px)/1.05 'Cormorant Garamond',serif;margin:14px 0}
+h2{font:600 36px 'Cormorant Garamond',serif;margin:12px 0}
+p{font:19px/1.65 'Cormorant Garamond',serif}
+.smalltext{font:17px/1.8 'Cormorant Garamond',serif}
+.ornament{letter-spacing:8px;color:#bd8295;margin:15px}
+.btn{
+ border:0;background:var(--wine);color:white;
+ padding:13px 25px;border-radius:30px;margin:7px;
+ box-shadow:0 7px 20px #70425425;transition:.2s;
+}
+.btn:active{transform:scale(.96)}
+.btn.secondary{background:#f1dce3;color:var(--wine);border:1px solid #e4c3ce}
+.art{font-size:75px;margin:18px}
+.envelope{
+ width:165px;height:112px;margin:30px auto;
+ background:#dba8b7;border-radius:8px;position:relative;
+ box-shadow:0 12px 25px #87566b35;
+}
+.envelope:before{
+ content:"";position:absolute;inset:0;
+ background:#edc2cd;clip-path:polygon(0 0,50% 60%,100% 0);
+}
+.envelope:after{
+ content:"♡";position:absolute;top:35px;left:0;right:0;
+ font-size:36px;color:white;
+}
+.music{
+ position:fixed;z-index:80;right:12px;top:12px;
+ background:#fff9;border:1px solid white;
+ border-radius:30px;padding:10px 14px;color:var(--wine);
+ font-size:12px;
+}
+.back{
+ position:absolute;left:12px;top:12px;
+ background:#fff9;border:1px solid #e5cbd2;
+ border-radius:25px;padding:8px 13px;color:var(--wine);
+}
+.progress{
+ position:fixed;top:0;left:0;height:3px;
+ background:#bd788e;z-index:90;width:0;transition:width .4s;
+}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+.petal{
+ position:absolute;top:-40px;animation:fall linear forwards;
+ filter:drop-shadow(0 2px 2px #8b5c6b22);
+}
+@keyframes fall{
+ 0%{transform:translateY(-30px) rotate(0);opacity:0}
+ 10%{opacity:1}
+ 100%{transform:translate(var(--drift),110dvh) rotate(650deg);opacity:0}
+}
+.cat{
+ display:inline-block;font-size:83px;cursor:pointer;
+ transition:transform .3s;
+}
+.cat:active{transform:rotate(-15deg) scale(1.2)}
+.game-area{
+ height:280px;max-width:420px;margin:15px auto;
+ border:1px solid #e8cbd2;border-radius:22px;
+ background:linear-gradient(#fcecf0,#fff5e9);
+ position:relative;overflow:hidden;
+}
+.heart{
+ position:absolute;border:0;background:transparent;
+ font-size:29px;padding:5px;
+ animation:heartFloat 2.5s ease-in-out infinite alternate;
+}
+@keyframes heartFloat{to{transform:translateY(-15px) rotate(12deg)}}
+.score{font-weight:700;font-size:14px;margin:10px}
+.album{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+ max-width:380px;margin:18px auto;
+}
+.album div{
+ background:#f5e5e8;padding:17px 8px;border-radius:16px;
+ font:17px 'Cormorant Garamond',serif;
+}
+@media(max-height:690px){
+ .panel{padding:25px 17px;max-height:88dvh}
+ .art{font-size:55px;margin:9px}
+ h1{margin:8px 0}
+}
+</style>
+</head>
+<body>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Music OFF</button>
+<div class="progress" id="progress"></div>
+<div id="petals"></div>
+
+<!-- 1. OPENING -->
+<section class="scene active" id="s1">
+ <div class="panel">
+  <div class="kicker">A little something for you</div>
+  <div class="script">Made just for you ♡</div>
+  <div class="envelope"></div>
+  <p>Someone has prepared a little surprise...</p>
+  <button class="btn" onclick="go(2)">Open your letter ♡</button>
+ </div>
+</section>
+
+<!-- 2. INVITATION -->
+<section class="scene" id="s2">
+ <div class="panel">
+  <div class="ornament">୨୧ ✧ ♡ ✧ ୨୧</div>
+  <div class="script">You're invited!</div>
+  <h1>A little birthday adventure</h1>
+  <div class="art">🌷 🎀 ✨</div>
+  <p>There are letters, memories, games and surprises waiting for you.</p>
+  <button class="btn" onclick="go(3)">Let's begin →</button>
+ </div>
+</section>
+
+<!-- 3. BIRTHDAY GREETING -->
+<section class="scene" id="s3">
+ <div class="panel">
+  <div class="kicker">Today is all about you</div>
+  <div class="ornament">✧ ୨୧ ✧</div>
+  <h1>Happy Birthday!</h1>
+  <div class="script">My favourite human ♡</div>
+  <div class="art">🎂</div>
+  <p>There's so much I want to tell you today...</p>
+  <button class="btn" onclick="go(4)">A letter for you →</button>
+ </div>
+</section>
+
+<!-- 4. LETTER -->
+<section class="scene" id="s4">
+ <div class="panel">
+  <button class="back" onclick="go(3)">← Back</button>
+  <div class="art">💌</div>
+  <div class="script">A letter from me</div>
+  <h2>My dear birthday boy,</h2>
+  <p class="smalltext">
+   Happy birthday, my love. ♡<br><br>
+   I hope this new chapter brings you happiness, success, peace and everything you've been working for.<br><br>
+   I hope you never stop believing in yourself. I am so proud of you, and I will always be cheering for you.<br><br>
+   Keep smiling, keep dreaming and keep being you.<br><br>
+   With all my love. ♡
+  </p>
+  <button class="btn" onclick="go(5)">Next surprise →</button>
+ </div>
+</section>
+
+<!-- 5. MEMORIES -->
+<section class="scene" id="s5">
+ <div class="panel">
+  <button class="back" onclick="go(4)">← Back</button>
+  <div class="art">📸</div>
+  <div class="script">Little pieces of us</div>
+  <h2>Our memories ♡</h2>
+  <p>Some moments deserve to be kept forever.</p>
+  <div class="album">
+   <div>♡<br>First conversations</div>
+   <div>☁️<br>Long talks</div>
+   <div>✧<br>Silly moments</div>
+   <div>୨୧<br>Our future</div>
+  </div>
+  <p class="smalltext">One day, we'll have a thousand more stories.</p>
+  <button class="btn" onclick="go(6)">Keep going →</button>
+ </div>
+</section>
+
+<!-- 6. REASONS -->
+<section class="scene" id="s6">
+ <div class="panel">
+  <button class="back" onclick="go(5)">← Back</button>
+  <div class="art">💗</div>
+  <div class="script">A few little reasons</div>
+  <h2>Why you?</h2>
+  <p class="smalltext">
+   Because you make ordinary days special.<br><br>
+   Because I admire your determination.<br><br>
+   Because I love your silly side.<br><br>
+   Because your dreams matter to me.<br><br>
+   And because being loved by you is one of my favourite things.
+  </p>
+  <button class="btn" onclick="go(7)">Next chapter →</button>
+ </div>
+</section>
+
+<!-- 7. OUR STORY -->
+<section class="scene" id="s7">
+ <div class="panel">
+  <button class="back" onclick="go(6)">← Back</button>
+  <div class="art">📖</div>
+  <div class="script">Once upon a time...</div>
+  <h2>Our little story</h2>
+  <p class="smalltext">
+   Two people started talking.<br><br>
+   Then came the laughter, the long conversations, the little moments and the feelings that grew along the way.<br><br>
+   <b>24 March 2026</b><br>
+   The beginning of us. ♡<br><br>
+   And this is only the beginning.
+  </p>
+  <button class="btn" onclick="go(8)">Something fun →</button>
+ </div>
+</section>
+
+<!-- 8. CAT SURPRISE -->
+<section class="scene" id="s8">
+ <div class="panel">
+  <button class="back" onclick="go(7)">← Back</button>
+  <div class="script">A tiny visitor!</div>
+  <h2>Tap the little kitty</h2>
+  <div class="cat" id="kitty" onclick="petCat()">🐈</div>
+  <p id="catMessage">This little cat has something to say...</p>
+  <button class="btn" onclick="go(9)">Let's play a game →</button>
+ </div>
+</section>
+
+<!-- 9. LOVE GAME -->
+<section class="scene" id="s9">
+ <div class="panel">
+  <button class="back" onclick="go(8)">← Back</button>
+  <div class="script">Catch my love!</div>
+  <h2>💗 A tiny love game</h2>
+  <p class="smalltext">Catch 10 hearts before the 20-second timer runs out!</p>
+  <div class="score">
+   Hearts: <span id="score">0</span>/10
+   &nbsp; • &nbsp; Time: <span id="timer">20</span>s
+  </div>
+  <div class="game-area" id="gameArea">
+   <div style="padding:90px 15px;color:#a77b89" id="gameHint">
+    Your hearts will appear here ♡
+   </div>
+  </div>
+  <button class="btn" id="startGame" onclick="startGame()">Start game ♡</button>
+  <p id="gameResult" class="smalltext"></p>
+  <button class="btn" id="gameNext" style="display:none" onclick="go(10)">Claim your surprise →</button>
+ </div>
+</section>
+
+<!-- 10. GIFT -->
+<section class="scene" id="s10">
+ <div class="panel">
+  <button class="back" onclick="go(9)">← Back</button>
+  <div class="script">A little something...</div>
+  <h2>Your birthday present</h2>
+  <p>Tap the gift to open it!</p>
+  <div class="art" id="present" onclick="openGift()" style="cursor:pointer">🎁</div>
+  <p id="giftText" class="smalltext"></p>
+  <button class="btn" id="giftNext" style="display:none" onclick="go(11)">One last surprise →</button>
+ </div>
+</section>
+
+<!-- 11. CAKE FINALE -->
+<section class="scene" id="s11">
+ <div class="panel">
+  <div class="ornament">✧ ୨୧ ✧</div>
+  <div class="script">One last wish</div>
+  <h1>Happy Birthday!</h1>
+  <div class="art" id="cake">🎂</div>
+  <p>Tap the button and make your birthday wish.</p>
+  <button class="btn" id="blow" onclick="blowCandles()">Blow the candles ✨</button>
+  <p id="finalMessage" class="smalltext"></p>
+  <div id="endButtons" style="display:none">
+   <p class="script">I love you ♡</p>
+   <button class="btn secondary" onclick="go(1)">Experience it again ↺</button>
+  </div>
+ </div>
+</section>
+
+<script>
+const music=document.getElementById('music');
+let musicStarted=false;
+let score=0,time=20,gameInterval=null,gameRunning=false;
+let catCount=0;
+
+function flowers(amount=28){
+ const holder=document.getElementById('petals');
+ const types=['🌸','🌷','🌺','✿','❀','🌼'];
+ for(let i=0;i<amount;i++){
+  const p=document.createElement('span');
+  p.className='petal';
+  p.textContent=types[Math.floor(Math.random()*types.length)];
+  p.style.left=Math.random()*100+'%';
+  p.style.fontSize=(13+Math.random()*18)+'px';
+  p.style.animationDuration=(3+Math.random()*3)+'s';
+  p.style.animationDelay=Math.random()*.5+'s';
+  p.style.setProperty('--drift',(Math.random()*180-90)+'px');
+  holder.appendChild(p);
+  setTimeout(()=>p.remove(),7000);
+ }
+}
+
+function startMusic(){
+ if(musicStarted)return;
+ musicStarted=true;
+ music.currentTime=0;
+ music.play().catch(()=>{musicStarted=false;});
+}
+function toggleMusic(){
+ if(music.paused){
+  music.play().catch(()=>{});
+ }else music.pause();
+}
+music.addEventListener('play',()=>document.getElementById('musicBtn').textContent='♫ Music ON');
+music.addEventListener('pause',()=>document.getElementById('musicBtn').textContent='♫ Music OFF');
+
+function go(n){
+ startMusic();
+ flowers();
+ document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ document.getElementById('progress').style.width=(n/11*100)+'%';
+ if(n!==9)stopGame();
+ if(n===9)resetGame();
+}
+
+function petCat(){
+ catCount++;
+ flowers(12);
+ const cat=document.getElementById('kitty');
+ const messages=[
+  'Meow! Sending you a tiny kiss. ♡',
+  'This kitty thinks you are pretty cool.',
+  'Purr... someone loves you a lot!',
+  'The kitty has officially adopted you.',
+  'Meow meow! Happy birthday! 🐾'
+ ];
+ cat.textContent=catCount%2?'🐈':'🐈‍⬛';
+ document.getElementById('catMessage').textContent=messages[(catCount-1)%messages.length];
+}
+
+function resetGame(){
+ stopGame();score=0;time=20;
+ document.getElementById('score').textContent=score;
+ document.getElementById('timer').textContent=time;
+ document.getElementById('gameHint').style.display='block';
+ document.getElementById('gameHint').textContent='Your hearts will appear here ♡';
+ document.getElementById('gameResult').textContent='';
+ document.getElementById('startGame').style.display='inline-block';
+ document.getElementById('gameNext').style.display='none';
+}
+function startGame(){
+ if(gameRunning)return;
+ flowers(18);
+ score=0;time=20;gameRunning=true;
+ document.getElementById('score').textContent=0;
+ document.getElementById('timer').textContent=20;
+ document.getElementById('gameHint').style.display='none';
+ document.getElementById('gameResult').textContent='Catch them! ♡';
+ document.getElementById('startGame').style.display='none';
+ spawnHeart();
+ gameInterval=setInterval(()=>{
+  time--;
+  document.getElementById('timer').textContent=time;
+  if(time<=0)finishGame(false);
+ },1000);
+}
+function spawnHeart(){
+ if(!gameRunning)return;
+ const area=document.getElementById('gameArea');
+ const h=document.createElement('button');
+ h.className='heart';
+ h.textContent=['💗','💖','💕','💘'][Math.floor(Math.random()*4)];
+ h.style.left=(Math.random()*78+5)+'%';
+ h.style.top=(Math.random()*68+5)+'%';
+ h.onclick=()=>{
+  if(!gameRunning)return;
+  score++;
+  document.getElementById('score').textContent=score;
+  h.remove();
+  flowers(5);
+  if(score>=10){finishGame(true);return;}
+  spawnHeart();
+ };
+ area.appendChild(h);
+ setTimeout(()=>{if(h.isConnected)h.remove();},2400);
+}
+function finishGame(won){
+ stopGame();
+ const result=document.getElementById('gameResult');
+ if(won){
+  flowers(45);
+  result.textContent='YOU DID IT! You caught all 10 hearts! But you already had mine. ♡';
+  document.getElementById('gameNext').style.display='inline-block';
+ }else{
+  result.textContent='Time is up! No worries, try again. Those hearts are slippery! ♡';
+  document.getElementById('startGame').textContent='Try again ♡';
+  document.getElementById('startGame').style.display='inline-block';
+ }
+}
+function stopGame(){
+ gameRunning=false;
+ if(gameInterval){clearInterval(gameInterval);gameInterval=null;}
+}
+function openGift(){
+ flowers(45);
+ document.getElementById('present').textContent='💝';
+ document.getElementById('giftText').textContent=
+ 'Your gift is a promise: I will keep cheering for you, supporting your dreams and making more beautiful memories with you. ♡';
+ document.getElementById('giftNext').style.display='inline-block';
+}
+function blowCandles(){
+ flowers(55);
+ document.getElementById('cake').textContent='🍰';
+ document.getElementById('blow').style.display='none';
+ document.getElementById('finalMessage').textContent=
+ 'May all your dreams find their way to you. I hope this year is full of happiness, success and beautiful moments. You deserve the very best. ♡';
+ document.getElementById('endButtons').style.display='block';
+}
+</script>
+</body>
+</html>
